@@ -18,6 +18,23 @@ opt.smartcase = true
 
 opt.cursorline = true
 
+-- colorcolumn: show vertical line at column 80 (enabled by default for txt files)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "text",
+  callback = function()
+    vim.opt_local.colorcolumn = "80"
+  end,
+})
+
+-- :Longline toggles the colorcolumn on/off
+vim.api.nvim_create_user_command("Longline", function()
+  if vim.wo.colorcolumn == "" then
+    vim.wo.colorcolumn = "80"
+  else
+    vim.wo.colorcolumn = ""
+  end
+end, { desc = "Toggle long-line indicator at column 80" })
+
 opt.termguicolors = true
 opt.background = "dark"
 opt.signcolumn = "yes"
